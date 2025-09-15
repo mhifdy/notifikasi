@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Notifikasi Real-Time</title>
+    <script src="/socket.io/socket.io.js"></script>
+  </head>
+  <body>
+    <h2>Notifikasi:</h2>
+    <ul id="notifList"></ul>
+
+    <script>
+      const socket = io();
+      const list = document.getElementById("notifList");
+
+      socket.on("notif", (msg) => {
+        const item = document.createElement("li");
+        item.textContent = msg;
+        list.appendChild(item);
+      });
+    </script>
+  </body>
+</html>
